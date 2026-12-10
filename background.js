@@ -4,6 +4,8 @@
     const ctx = canvas?.getContext('2d');
     if (!ctx) return;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const toggle = document.getElementById('circuitMotion');
+    let animate = !motion.matches;
     const colors = ['#3884FF', '#00D4AA'];
     let width, height, routes = [], frame, previous = 0, elapsed = 0;
 
@@ -76,15 +78,18 @@
             const junction = route.path[2];
             dot(junction.x, junction.y, 2.5, light ? '#A9CFFF' : '#244F7D');
             // Distance-based movement gives constant speed, including at corners.
-            const progress = (route.phase + elapsed * 52 / route.total) % 1;
+            const progress = (route.phase + elapsed * 150 / route.total) % 1;
             const distance = (route.reverse ? 1 - progress : progress) * route.total;
-            for (let tail = 9; tail >= 0; tail--) {
-                const d = distance + (route.reverse ? 1 : -1) * tail * 3;
+            ctx.shadowColor = route.color;
+            ctx.shadowBlur = 12;
+            for (let tail = 17; tail >= 0; tail--) {
+                const d = distance + (route.reverse ? 1 : -1) * tail * 4;
                 if (d < 0 || d > route.total) continue;
                 const p = point(route, d);
-                ctx.globalAlpha = (1 - tail / 10) * 0.85;
-                dot(p.x, p.y, tail === 0 ? 3 : 2, route.color);
+                ctx.globalAlpha = (1 - tail / 18);
+                dot(p.x, p.y, tail === 0 ? 5 : 3, route.color);
             }
+            ctx.shadowBlur = 0;
             ctx.globalAlpha = 1;
             if (index % 8 === 0) dot(junction.x, junction.y, 4, route.color);
         });
@@ -121,7 +126,7 @@
         ctx.textAlign = 'center';
         ctx.fillText('MCU', 0, 3);
         ctx.fillStyle = colors[1];
-        ctx.globalAlpha = motion.matches ? 0.7 : 0.6 + Math.sin(elapsed * 2) * 0.25;
+        ctx.globalAlpha = !animate ? 0.7 : 0.6 + Math.sin(elapsed * 2) * 0.25;
         ctx.fillRect(-10, 16, 20, 2);
         ctx.restore();
         ctx.restore();
@@ -138,12 +143,17 @@
         cancelAnimationFrame(frame);
         previous = 0;
         draw();
-        if (!motion.matches && !document.hidden) frame = requestAnimationFrame(tick);
+        if (toggle) {
+            toggle.textContent = animate ? 'Pause circuit animation' : 'Play circuit animation';
+            toggle.setAttribute('aria-pressed', String(animate));
+        }
+        if (animate && !document.hidden) frame = requestAnimationFrame(tick);
     }
     addEventListener('resize', resize);
     document.addEventListener('visibilitychange', start);
-    motion.addEventListener('change', start);
-    new MutationObserver(() => { if (motion.matches) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    toggle?.addEventListener('click', () => { animate = !animate; start(); });
+    motion.addEventListener('change', () => { animate = !motion.matches; start(); });
+    new MutationObserver(() => { if (!animate) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
     resize();
     start();
 })();
