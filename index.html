@@ -112,7 +112,8 @@
             height: 100vh;
             z-index: 0;
             pointer-events: none;
-            opacity: 0.5;
+            opacity: 0.42;
+            filter: blur(0.15px);
         }
 
         .grid-overlay {
@@ -798,6 +799,27 @@
             position: relative;
             overflow: hidden;
         }
+
+        .hero-visual .chip-core {
+            width: clamp(116px, 12vw, 158px);
+            height: clamp(116px, 12vw, 158px);
+        }
+
+        .arm-architecture {
+            width: 90%;
+            height: 90%;
+            font-family: var(--font-mono);
+            text-anchor: middle;
+        }
+
+        .arm-core { fill: rgba(0, 212, 170, 0.07); stroke: #42A99D; stroke-width: 0.7; }
+        .arm-block { fill: #182D44; stroke: #567694; stroke-width: 0.6; }
+        .arm-bus-block { fill: #17334A; stroke: #648CAF; stroke-width: 0.7; }
+        .arm-bus { fill: none; stroke: #648CAF; stroke-width: 0.8; }
+        .arm-heading { fill: #B5D8E6; font-size: 8px; font-weight: 700; letter-spacing: 0.5px; }
+        .arm-core-label { fill: #6FC6B9; font-size: 5.7px; font-weight: 600; }
+        .arm-block-label { fill: #B8CDDF; font-size: 6px; font-weight: 500; }
+        .arm-detail { fill: #91ABC1; font-size: 4.7px; }
 
         .chip-inner::after {
             content: '';
@@ -2911,7 +2933,7 @@
 <body>
 
     <!-- ─── Background Canvas ─── -->
-    <canvas id="bgCanvas"></canvas>
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
     <div class="grid-overlay"></div>
 
     <!-- ═══════════════════════════════════════════════════
@@ -2931,9 +2953,9 @@
                 <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
                 <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
                 <li><a href="#debugging"><i class="fas fa-wave-square"></i> Debug</a></li>
-                <li><a href="#skills"><i class="fas fa-briefcase"></i> Experience</a></li>
+                <li><a href="#skills" onclick="window.showSkillsTab('exp')"><i class="fas fa-briefcase"></i> Experience</a></li>
+                <li><a href="#skills" onclick="window.showSkillsTab('know')"><i class="fas fa-microchip"></i> Technical Knowledge</a></li>
                 <li><a href="#projects"><i class="fas fa-folder-open"></i> Projects</a></li>
-                <li><a href="#certifications"><i class="fas fa-certificate"></i> Certs</a></li>
                 <li><a href="#resources"><i class="fas fa-book"></i> Resources</a></li>
                 <li><a href="#contact"><i class="fas fa-paper-plane"></i> Contact</a></li>
             </ul>
@@ -2994,8 +3016,32 @@
 
                         <div class="chip-core">
                             <div class="chip-inner">
-                                <span class="chip-logo">MCU</span>
-                                <span class="chip-model"></span>
+                                <svg class="arm-architecture" viewBox="0 0 120 112" role="img" aria-label="Simplified ARM Cortex-M4 architecture: processor core, NVIC and debug, AHB-Lite bus, Flash, SRAM and an APB bridge">
+                                    <text class="arm-heading" x="60" y="11">ARM CORTEX-M4</text>
+                                    <rect class="arm-core" x="5" y="18" width="77" height="38" rx="3"></rect>
+                                    <text class="arm-core-label" x="43.5" y="28">PROCESSOR CORE</text>
+                                    <rect class="arm-block" x="10" y="34" width="21" height="15" rx="1.5"></rect>
+                                    <rect class="arm-block" x="34" y="34" width="21" height="15" rx="1.5"></rect>
+                                    <rect class="arm-block" x="58" y="34" width="19" height="15" rx="1.5"></rect>
+                                    <text class="arm-detail" x="20.5" y="43.5">DECODE</text>
+                                    <text class="arm-detail" x="44.5" y="43.5">REGS</text>
+                                    <text class="arm-detail" x="67.5" y="43.5">ALU</text>
+                                    <rect class="arm-block" x="88" y="18" width="27" height="16" rx="2"></rect>
+                                    <rect class="arm-block" x="88" y="40" width="27" height="16" rx="2"></rect>
+                                    <text class="arm-block-label" x="101.5" y="28.5">NVIC</text>
+                                    <text class="arm-block-label" x="101.5" y="50.5">DEBUG</text>
+                                    <path class="arm-bus" d="M31 41.5H34M55 41.5H58M82 26H88M82 48H88M43.5 56V65M21 77V91M59 77V91M101 77V83M101 91V97"></path>
+                                    <rect class="arm-bus-block" x="5" y="65" width="110" height="12" rx="2"></rect>
+                                    <text class="arm-block-label" x="60" y="73.5">AHB-LITE SYSTEM BUS</text>
+                                    <rect class="arm-block" x="5" y="91" width="32" height="17" rx="2"></rect>
+                                    <rect class="arm-block" x="43" y="91" width="32" height="17" rx="2"></rect>
+                                    <rect class="arm-block" x="87" y="83" width="28" height="8" rx="1"></rect>
+                                    <rect class="arm-block" x="87" y="97" width="28" height="11" rx="1.5"></rect>
+                                    <text class="arm-block-label" x="21" y="102">FLASH</text>
+                                    <text class="arm-block-label" x="59" y="102">SRAM</text>
+                                    <text class="arm-detail" x="101" y="88.8">BRIDGE</text>
+                                    <text class="arm-block-label" x="101" y="104.5">APB</text>
+                                </svg>
                             </div>
                         </div>
 
@@ -3218,7 +3264,7 @@
         <div class="lightbox" id="certLightbox" onclick="closeLightbox()">
             <button type="button" class="close" onclick="closeLightbox()" aria-label="Close">✕</button>
             <div class="inner" onclick="event.stopPropagation()">
-                <img src="certs/1774926100063.jpeg" id="lightboxImg" alt="Certificate Preview">
+                <img src="Imgs/1774926100063.jpeg" id="lightboxImg" alt="Certificate Preview">
             </div>
         </div>
 
@@ -3285,117 +3331,12 @@
     <!-- ═══════════════════════════════════════════════════
     JAVASCRIPT — All Data & Logic
     ═══════════════════════════════════════════════════ -->
+    <script src="background.js"></script>
     <script>
         // ──────────────────────────────────────────────
         // 1. BACKGROUND ENGINE — Isometric 3D Network
         // ──────────────────────────────────────────────
-        (function bgEngine() {
-            const canvas = document.getElementById('bgCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let w, h, traces = [],
-                signals = [],
-                time = 0;
 
-            function resize() {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-                generate();
-            }
-
-            function generate() {
-                traces = [];
-                signals = [];
-                const count = Math.floor(Math.min(w, h) / 28);
-                for (let i = 0; i < count; i++) {
-                    let cx = (Math.random() - 0.5) * 280;
-                    let cy = (Math.random() - 0.5) * 280;
-                    let path = [{ x: cx, y: cy }];
-                    for (let j = 0; j < 4; j++) {
-                        const len = 80 + Math.random() * 280;
-                        if (Math.random() > 0.5) cx += (Math.random() > 0.5 ? 1 : -1) * len;
-                        else cy += (Math.random() > 0.5 ? 1 : -1) * len;
-                        path.push({ x: cx, y: cy });
-                    }
-                    const color = Math.random() > 0.5 ?
-                        'rgba(56,132,255,0.18)' :
-                        'rgba(0,212,170,0.14)';
-                    traces.push({ path, color });
-                    for (let k = 0; k < 2; k++) {
-                        signals.push({
-                            traceIdx: i,
-                            progress: Math.random(),
-                            speed: 0.0015 + Math.random() * 0.003,
-                            color: Math.random() > 0.5 ? '#3884FF' : '#00D4AA'
-                        });
-                    }
-                }
-            }
-
-            function getPoint(path, progress) {
-                const segs = path.length - 1;
-                const scaled = progress * segs;
-                const idx = Math.min(Math.floor(scaled), segs - 1);
-                const t = scaled - idx;
-                const p1 = path[idx],
-                    p2 = path[idx + 1];
-                return { x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t };
-            }
-
-            function loop() {
-                ctx.clearRect(0, 0, w, h);
-                time += 0.008;
-                ctx.save();
-                ctx.translate(w / 2, h / 2);
-                ctx.scale(1, 0.5);
-                ctx.rotate(Math.PI / 4);
-
-                traces.forEach(tr => {
-                    ctx.strokeStyle = tr.color;
-                    ctx.lineWidth = 1.8;
-                    ctx.beginPath();
-                    tr.path.forEach((p, i) => {
-                        if (i === 0) ctx.moveTo(p.x, p.y);
-                        else ctx.lineTo(p.x, p.y);
-                    });
-                    ctx.stroke();
-                });
-
-                signals.forEach(sig => {
-                    sig.progress += sig.speed;
-                    if (sig.progress > 1) sig.progress = 0;
-                    const tr = traces[sig.traceIdx];
-                    if (!tr) return;
-                    const pos = getPoint(tr.path, sig.progress);
-                    ctx.beginPath();
-                    ctx.arc(pos.x, pos.y, 4, 0, Math.PI * 2);
-                    ctx.fillStyle = sig.color;
-                    ctx.shadowColor = sig.color;
-                    ctx.shadowBlur = 16;
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
-                });
-
-                // 3D chip silhouette at center
-                const size = 80;
-                const thick = 16;
-                for (let i = 0; i < thick; i++) {
-                    ctx.translate(-1, -1);
-                    ctx.fillStyle = i === thick - 1 ? '#0A1428' : '#111F33';
-                    ctx.strokeStyle = i === thick - 1 ? 'rgba(56,132,255,0.30)' : 'transparent';
-                    ctx.lineWidth = 1.5;
-                    ctx.fillRect(-size / 2, -size / 2, size, size);
-                    if (i === thick - 1) ctx.strokeRect(-size / 2, -size / 2, size, size);
-                }
-
-                ctx.restore();
-                requestAnimationFrame(loop);
-            }
-
-            window.addEventListener('resize', resize);
-            resize();
-            loop();
-        })();
 
         // ──────────────────────────────────────────────
         // 2. THEME TOGGLE (With Smooth Animated Spin & Transition)
@@ -3657,7 +3598,7 @@
                 url: 'https://github.com/aj-0/CAN-Bus-Projects'
             }, {
                 domain: 'Bare Metal Networking',
-                img: 'https://github.com/aj-0/aj_portfolio/blob/main/certs/WhatsApp%20Image%202026-12-09%20at%2010.26.18%20PM.jpeg',
+                img: 'Imgs/WhatsApp%20Image%202026-12-09%20at%2010.26.18%20PM.jpeg',
                 title: 'SPI → Ethernet Ping Test',
                 caption: 'W5500 static-IP ping test on STM32F407',
                 tech: ['W5500', 'SPI', 'Bare-Metal C', 'Ethernet'],
@@ -3742,35 +3683,35 @@
         const certsData = [{
             issuer: 'Etalvis Learning',
             name: 'Electronics Foundation Course',
-            img: 'certs/1774926100063.jpeg'
+            img: 'Imgs/1774926100063.jpeg'
         }, {
             issuer: 'NIELIT Calicut',
             name: 'Embedded Systems for Beginners',
-            img: 'certs/1774927079239.jpeg'
+            img: 'Imgs/1774927079239.jpeg'
         }, {
             issuer: 'Udemy',
             name: 'ARM Cortex-M3 & M4 Programming',
-            img: 'certs/1776870679348.jpeg'
+            img: 'Imgs/1776870679348.jpeg'
         }, {
             issuer: 'PI SQUARE',
             name: 'Real-Time Programming for QNX OS',
-            img: 'certs/1785931218150.jpeg'
+            img: 'Imgs/1785931218150.jpeg'
         }, {
             issuer: 'Infineon Technologies',
             name: 'Industrial, IoT & Consumer Microcontrollers',
-            img: 'certs/1778599866548.jpeg'
+            img: 'Imgs/1778599866548.jpeg'
         }, {
             issuer: 'Udemy',
             name: 'C Programming',
-            img: 'certs/1774926454397.jpeg'
+            img: 'Imgs/1774926454397.jpeg'
         }, {
             issuer: 'SKYY SKILL',
             name: 'AUTOMOTIVE APPLICATIONS',
-            img: 'certs/1774926833027.jpeg'
+            img: 'Imgs/1774926833027.jpeg'
         }, {
             issuer: 'IIT Alumni — PALS Innowah Cluster',
             name: 'PALS Innowah Cluster Finals (Competition Certificate)',
-            img: 'certs/1774925558364.jpeg'
+            img: 'Imgs/1774925558364.jpeg'
         }];
 
         const resourcesData = [{
