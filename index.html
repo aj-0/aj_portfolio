@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ajay C · Embedded Firmware Engineer</title>
-    <meta name="description" content="Ajay C — Embedded Firmware Engineer with industry internship experience in OTA firmware updates, dual-bank flash, FreeRTOS and Modbus industrial gateways. STM32, CAN/UDS, QNX Neutrino RTOS.">
+    <title>Ajay C | Embedded Software | ECE Student</title>
+    <meta name="description" content="Ajay C - ECE student with industry experience in STM32 and FreeRTOS firmware, bootloaders, debugging and hardware validation. CAN/UDS and QNX projects; currently learning embedded Linux.">
 
     <!-- Link preview (LinkedIn / WhatsApp / X). Add og:image when a hosted preview image is available. -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Ajay C · Embedded Firmware Engineer">
-    <meta property="og:description" content="OTA firmware, FreeRTOS, CAN/UDS, QNX Neutrino — STM32 firmware with industry internship experience.">
+    <meta property="og:title" content="Ajay C | Embedded Software | ECE Student">
+    <meta property="og:description" content="STM32, FreeRTOS, bootloaders and hardware debugging - embedded software projects, industry internship experience and embedded Linux fundamentals.">
     <meta name="twitter:card" content="summary">
 
     <!-- Google Fonts -->
@@ -2091,6 +2091,38 @@
             margin-bottom: 18px;
         }
 
+        .exp-work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .exp-work-section {
+            min-width: 0;
+            margin: 0;
+            padding: 22px;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            background: var(--color-surface-2);
+        }
+        .exp-work-section h3 {
+            color: var(--color-text);
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+        .exp-work-intro {
+            color: var(--color-text-3);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .exp-work-section .exp-points { gap: 14px; }
+        .exp-takeaway { margin-top: 20px; }
+        @media (max-width: 760px) {
+            .exp-work-grid { grid-template-columns: 1fr; }
+            .exp-work-section { padding: 18px; }
+        }
+
         .exp-grid {
             display: grid;
             grid-template-columns: 1.3fr 1fr;
@@ -2985,7 +3017,7 @@
                         <span class="highlight">Embedded</span> World
                     </h1>
                     <div class="hero-tagline">
-                        <i class="fas fa-bolt"></i> Embedded Firmware Engineer · Industry Experienced
+                        <i class="fas fa-bolt"></i> ECE Student &middot; Embedded Software &middot; Industry Experience
                     </div>
                     <!-- <p class="hero-desc">
                         I work where hardware meets software. I read the datasheet,
@@ -3116,7 +3148,7 @@
 
                     <div class="about-text">
                         <p>
-                            I'm an industry-experienced fresher in real-time embedded systems, with practical exposure to firmware development, debugging and hardware validation on industrial gateway products. I read the datasheet, trace the signal and find the root cause, understanding the system at every level to build firmware that is reliable in the field.
+                            I'm an Electronics and Communication Engineering student with industry experience in real-time firmware development using STM32 and FreeRTOS. My work covers bootloader development, communication protocols, firmware debugging and hardware validation. I approach problems through datasheet analysis, runtime profiling and systematic root-cause analysis. I'm currently learning embedded Linux and system-level programming.
                         </p>
                     </div>
 
@@ -3160,8 +3192,7 @@
                             <div class="value">
                                 <strong>CGPA:</strong> 7.6 / 10<br>
                                 <strong>12th Grade:</strong> 84.16% (State Board)<br>
-                                <strong>10th Grade:</strong> 75.8% (State Board)<br>
-                                <strong>Year:</strong> 3rd Year 5th Sem
+                                <strong>10th Grade:</strong> 75.8% (State Board)
                             </div>
                         </div>
 
@@ -3296,6 +3327,10 @@
                     <a class="contact-row" href="https://linkedin.com/in/mr-aj" target="_blank" rel="noopener">
                         <span class="c-icon"><i class="fab fa-linkedin"></i></span>
                         <div><div class="c-label">LinkedIn</div><div class="c-value">linkedin.com/in/mr-aj</div></div>
+                    </a>
+                    <a class="contact-row" href="tel:+918608334383">
+                        <span class="c-icon"><i class="fas fa-phone"></i></span>
+                        <div><div class="c-label">Phone</div><div class="c-value">+91&nbsp;86083&nbsp;34383</div></div>
                     </a>
                     <a class="contact-row" href="https://github.com/aj-0" target="_blank" rel="noopener">
                         <span class="c-icon"><i class="fab fa-github"></i></span>
@@ -3472,24 +3507,46 @@
         }];
 
         // Industry Experience (Skills → sub-section A)
-        // TODO: replace `dates` with real internship dates
         const experienceData = [{
             role: 'Embedded Intern',
             company: 'MachDatum (ThingConnect)',
             companyUrl: 'https://thingconnect.io',
             location: 'Coimbatore',
-            about: 'MachDatum is a Coimbatore-based industrial technology company specializing in hardware and software development, with a focus on embedded systems, industrial IoT, connectivity solutions and factory maintenance management software.',
-            dates: 'MMM 2026 – MMM 2026',
+            about: 'Hands-on firmware development, system design and hardware testing for industrial communication gateways.',
+            dates: 'Sep 2026 &ndash; Nov 2026',
             duration: '2 Months',
             type: 'Paid Internship',
-            points: [
-                'Developed <strong>MQTT-based OTA firmware updates</strong> and <strong>user configuration features</strong> (Serial, MQTT and 16-slave Modbus settings) for an <strong>STM32G0B0RE-based gateway</strong> using the SIMCom A7672S module.',
-                'Implemented <strong>bootloader memory allocation, dual-bank flash management</strong> and firmware image verification using <strong>CRC-32 / SHA-256</strong> for reliable OTA updates.',
-                'Structured <strong>FreeRTOS tasks, priorities and queues</strong> to maintain responsive Modbus polling while OTA operations ran in the background.',
-                'Flashed firmware and performed <strong>functional testing</strong> on industrial Modbus-to-Wi-Fi and Modbus-to-Ethernet gateway PCBs.',
-                'Managed firmware development workflows, including <strong>Git branching, commits and collaborative development using Git &amp; GitHub</strong>.'
-            ],
-            win: 'Found that the <strong>STM32G0B0RET6</strong>\'s documentation didn\'t match what the hardware actually supports for <strong>flash bank swapping</strong>. I confirmed it through the official ST Community and redesigned the OTA bootloader around it.'
+            sections: [{
+                title: 'Modbus RTU-to-GSM Gateway',
+                intro: 'STM32G0B0 gateway with the SIMCom A7672S cellular module.',
+                points: [
+                    'Developed <strong>MQTT-based OTA updates</strong> and <strong>user configuration</strong> features over MQTT and serial communication.',
+                    'Designed flash partitions and <strong>custom linker scripts</strong> for the bootloader, application, configuration, metadata and OTA image. Worked on <strong>dual-bank flash, CRC-32/SHA-256 verification</strong> and controlled firmware switching.',
+                    'Configured <strong>FreeRTOS tasks, priorities and queues</strong> to keep Modbus polling responsive during OTA operations.'
+                ]
+            }, {
+                title: 'Gateway Testing & Validation',
+                intro: 'Industrial Modbus-to-Wi-Fi and Modbus-to-Ethernet boards.',
+                points: [
+                    '<strong>Flashed firmware and performed functional testing</strong> on gateway PCBs.',
+                    'Used the <strong>Modbus Poll and Modbus Slave testing tools</strong> for device simulation, register verification and communication testing.'
+                ]
+            }, {
+                title: 'MCU Selection & System Design',
+                intro: 'Platform planning for upcoming gateway variants.',
+                points: [
+                    'Evaluated MCUs against <strong>project requirements, memory capacity, peripherals and communication interfaces</strong>.',
+                    'Explored the <strong>STM32C5 series</strong> as a common platform, planning pins and peripheral mapping for <strong>Wi-Fi, Ethernet and cellular</strong> variants.'
+                ]
+            }, {
+                title: 'Communication Tools & Collaboration',
+                intro: 'Communication testing and collaborative firmware workflows.',
+                points: [
+                    'Explored <strong>MQTTX and MQTT message schemas</strong> for communication and testing.',
+                    'Used <strong>Git and GitHub</strong> for version control, branch management and collaborative firmware development.'
+                ]
+            }],
+            win: 'Investigated <strong>STM32G0B0RET6 bank-swap limitations</strong> through device documentation and <strong>ST Community discussions</strong>, then adapted the OTA bootloader design.'
         }];
 
         // Technical Knowledge (Skills → sub-section B)
@@ -3500,14 +3557,14 @@
             label: 'Firmware Languages',
             items: [
                 { name: 'C', sub: 'Embedded C · HAL', si: 'c', color: '#659AD2' },
-                { name: 'Python', sub: 'Scripts & testing', si: 'python', color: '#3776AB' },
+                { name: 'Python', sub: 'Basics', si: 'python', color: '#3776AB' },
                 { name: 'Rust', sub: 'Basics', si: 'rust', color: 'var(--color-text)' }
             ]
         }, {
             label: 'Embedded Hardware',
             items: [
-                { name: 'STM32 MCUs', sub: 'F411 · F407 · F030 · G0B0 · G0C1 · C5', si: 'stmicroelectronics', color: '#3CB4E6' },
-                { name: 'Arm Cortex-M', sub: 'M0+ · M4', si: 'arm', color: '#0091BD' },
+                { name: 'STM32 MCUs', sub: 'F407 / F411RE / F030 / G0C1', si: 'stmicroelectronics', color: '#3CB4E6' },
+                { name: 'Arm Cortex-M', sub: 'Cortex-M4 fundamentals', si: 'arm', color: '#0091BD' },
                 { name: 'ESP32', sub: 'Wi-Fi bridge', si: 'espressif', color: '#E7352C' },
                 { name: 'Arduino', si: 'arduino', color: '#00979D' },
                 { name: 'Raspberry Pi 5', sub: 'QNX target', si: 'raspberrypi', color: '#C51A4A' }
@@ -3516,7 +3573,8 @@
             label: 'Tools & IDEs',
             items: [
                 { name: 'STM32CubeIDE', sub: 'CubeMX · CubeProg', mono: 'IDE', color: '#3CB4E6' },
-                { name: 'QNX Momentics', sub: 'QNX IDE', mono: 'QNX', color: '#E5484D' },
+                { name: 'QNX Momentics', sub: 'IDE / System Profiler', mono: 'QNX', color: '#E5484D' },
+                { name: 'strace', sub: 'System-call tracing', fa: 'fa-terminal', color: '#00B894' },
                 { name: 'VS Code', sub: 'Editor', iconUrl: 'https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/vscode/vscode-plain.svg', color: '#3B8EEA' },
                 { name: 'ARM GNU Toolchain', sub: 'arm-none-eabi-gcc', si: 'gnu', color: '#C0392B' },
                 { name: 'Git / GitHub', sub: 'Branching · commits', si: 'git', color: '#F05032' }
@@ -3529,8 +3587,9 @@
                 { name: 'SPI',  fa: 'fa-diagram-project', color: '#8E7CF0' },
                 { name: 'CAN 2.0', fa: 'fa-car', color: '#F5A623' },
                 { name: 'Modbus', sub: 'RTU / TCP', fa: 'fa-industry', color: '#14A3B8' },
-                { name: 'Ethernet', sub: 'TCP · HTTPS', fa: 'fa-ethernet', color: '#3CB4E6' },
-                { name: 'MQTT', si: 'mqtt', color: '#A05FC8' }
+                { name: 'Ethernet', sub: 'TCP/IP / HTTPS', fa: 'fa-ethernet', color: '#3CB4E6' },
+                { name: 'MQTT', si: 'mqtt', color: '#A05FC8' },
+                { name: 'SSH / SFTP', fa: 'fa-terminal', color: '#00B894' }
             ]
         }];
 
@@ -3541,21 +3600,24 @@
         }, {
             icon: 'fa-magnifying-glass-chart',
             title: 'Debugging & Analysis',
-            tags: ['ST-LINK', 'Breakpoints & Step', 'Register / Memory View', 'SWV Trace', 'Logic Analyzer (PulseView)', 'Multimeter', 'Datasheets & Errata'],
+            tags: ['ST-LINK', 'Breakpoints & Step', 'Register / Memory View', 'Task States', 'Stack & Heap Usage', 'SWV Trace', 'Logic Analyzer (PulseView)', 'Multimeter', 'Datasheets & Errata'],
         }, {
             icon: 'fa-arrows-spin',
-            title: 'RTOS',
+            title: 'RTOS & Embedded Linux',
             wide: true,
             groups: [{
                 label: 'FreeRTOS · MCU kernel on STM32',
                 tags: ['Task Priorities & Preemption', 'Queues', 'Semaphores & Mutexes', 'FromISR APIs', 'Software Timers (Timer Task)', 'Task Notifications']
             }, {
                 label: 'QNX Neutrino · POSIX microkernel OS',
-                tags: ['Microkernel Architecture', 'POSIX Threads', 'Channels & Pulses', 'Resource Managers', 'Process Isolation']
+                tags: ['Thread Scheduling', 'Message-Passing IPC', 'Process Isolation', 'QNX System Profiler', 'CPU Utilization & Thread Activity']
+            }, {
+                label: 'Embedded Linux - Fundamentals (learning)',
+                tags: ['Linux Architecture', 'POSIX Programming', 'Process Management', 'File I/O', 'System-Call Tracing', 'SSH / SFTP']
             }],
         }];
 
-        const exploringData = ['Rust (basics)', 'C++ (basics)', 'TinyML / TFLite Micro', 'X-CUBE-AI'];
+        const exploringData = ['Embedded Linux', 'System-Level Programming', 'Python (basics)', 'Rust (basics)'];
 
         // TODO: replace `url: '#'` and missing `img` on featured projects with real repo links / photos
         const projectsData = {
@@ -3563,16 +3625,16 @@
                 domain: 'Automotive · CAN + UDS',
                 icon: 'fa-car',
                 title: 'Distributed ECU Network with CAN, FreeRTOS & UDS',
-                caption: '2-ECU network on STM32F407 with sensor fault detection, DTC management, CAN data exchange, and a UDS diagnostic ECU that reads/clears DTCs and logs events to SD card with RTC timestamps.',
+                caption: 'Two-ECU STM32F407 network for sensor monitoring, fault detection, LCD status display and CAN data exchange. A diagnostic ECU reads and clears DTCs via UDS and logs events to an SD card with RTC timestamps.',
                 tech: ['STM32F407', 'FreeRTOS', 'CAN (MCP2551)', 'UDS', 'DTC', 'SD Card', 'RTC'],
                 url: '#'
             }, {
-                domain: 'Safety-Critical · QNX',
+                domain: 'Safety Supervisor Prototype / QNX',
                 icon: 'fa-shield-halved',
                 badge: 'QNX eHACK 2026',
-                title: 'Autonomous Vehicle Safety Supervisor',
-                caption: '10-process QNX system: a high-priority supervisor checks navigation commands against braking distance and sensor data. Includes watchdogs, heartbeat monitoring, 2-of-3 sensor voting and automatic process restart.',
-                tech: ['QNX Neutrino 8.0', 'C', 'Raspberry Pi 5', 'IPC', 'Priority Scheduling'],
+                title: 'Autonomous Vehicle Safety Supervisor Prototype',
+                caption: 'Prototype checking navigation commands against sensor inputs and braking constraints. Explored heartbeat monitoring, watchdogs and recovery strategies; used QNX System Profiler to inspect CPU utilization and thread activity.',
+                tech: ['QNX Neutrino SDP 8.0', 'C', 'Raspberry Pi 5', 'IPC', 'Thread Priorities', 'System Profiler'],
                 url: '#'
             }, {
                 domain: 'Signal Generation · DMA',
@@ -3585,7 +3647,7 @@
                 domain: 'Real-Time Control',
                 img: 'https://github.com/user-attachments/assets/1f93de42-c650-40ee-b934-581321ac7240',
                 title: '5-DOF Robotic Arm',
-                caption: 'Real-time control from a mobile app: App → Wi-Fi → ESP32 → UART → STM32F411RE → PWM → 5 servos. Tuned servo precision and reduced command latency.',
+                caption: 'Five-servo arm controlled by a mobile app over Wi-Fi. The ESP32 forwards commands over UART to the STM32F411RE, which drives the servos using PWM.',
                 tech: ['STM32F411RE', 'ESP32', 'UART', 'PWM'],
                 url: 'https://github.com/aj-0/4-Dof-Robotic-ARM-Using-STM32'
             }],
@@ -3873,17 +3935,21 @@
                         </div>
                         ${e.about ? `<p class="exp-about">${e.about}</p>` : ''}
                     </div>
-                    <div class="exp-sub-title exp-label">What I experienced:</div>
-                    <div class="exp-grid">
-                        <ul class="exp-points">
-                            ${e.points.map(p => `<li><i class="fas fa-chevron-right"></i><span>${p}</span></li>`).join('')}
-                        </ul>
-                        <div class="exp-side">
-                            <div class="exp-win">
-                                <div class="exp-sub-title"><i class="fas fa-trophy"></i> Engineering Win</div>
-                                <p>${e.win}</p>
-                            </div>
-                        </div>
+                    <div class="exp-sub-title exp-label">Internship contributions</div>
+                    <div class="exp-work-grid">
+                        ${e.sections.map(section => `
+                            <section class="exp-work-section" aria-label="${section.title}">
+                                <h3>${section.title}</h3>
+                                <p class="exp-work-intro">${section.intro}</p>
+                                <ul class="exp-points">
+                                    ${section.points.map(p => `<li><i class="fas fa-chevron-right" aria-hidden="true"></i><span>${p}</span></li>`).join('')}
+                                </ul>
+                            </section>
+                        `).join('')}
+                    </div>
+                    <div class="exp-win exp-takeaway">
+                        <div class="exp-sub-title"><i class="fas fa-magnifying-glass-chart"></i> Debugging &amp; Root-Cause Analysis</div>
+                        <p>${e.win}</p>
                     </div>
                 </article>
             `).join('');
@@ -3963,7 +4029,7 @@
         // Projects that also belong to other filters (a project can be in more than one)
         const projectAlso = {
             'Distributed ECU Network with CAN, FreeRTOS & UDS': ['automotive'],
-            'Autonomous Vehicle Safety Supervisor': ['automotive'],
+            'Autonomous Vehicle Safety Supervisor Prototype': ['automotive'],
             'CAN Bus Driver Suite': ['automotive'],
             'CAN on FreeRTOS (TX / RX)': ['automotive']
         };
