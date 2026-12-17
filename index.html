@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="practice.css">
     <title>Ajay C | Embedded Software | ECE Student</title>
     <meta name="description" content="Ajay C - ECE student with industry experience in STM32 and FreeRTOS firmware, bootloaders, debugging and hardware validation. CAN/UDS and QNX projects; currently learning embedded Linux.">
 
@@ -1423,6 +1424,7 @@
 
         .carousel-track {
             display: flex;
+            align-items: flex-start;
             transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
             will-change: transform;
         }
@@ -1433,7 +1435,7 @@
             display: grid;
             grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
             gap: 24px;
-            align-items: stretch;
+            align-items: center;
         }
 
         /* Capture "tool window" — always dark, because the screenshots are dark */
@@ -1468,8 +1470,7 @@
 
         .scope-img {
             position: relative;
-            flex: 1;
-            aspect-ratio: 16 / 10;
+            height: clamp(180px, 20vw, 260px);
             background: #0B1220;
         }
 
@@ -1528,36 +1529,23 @@
             margin-bottom: 16px;
         }
 
-        .check-list {
+        .diag-tools {
             list-style: none;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .check-list li {
             display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            padding: 8px 10px;
-            background: var(--color-accent-dim);
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            line-height: 1.35;
-            color: var(--color-text-2);
+            flex-wrap: wrap;
+            gap: 7px;
         }
 
-        .check-list li i {
-            color: var(--color-accent-2);
-            font-size: 0.78rem;
-            margin-top: 2px;
-            flex-shrink: 0;
+        .diag-tools li {
+            padding: 4px 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            color: var(--color-text-3);
+            font: 500 0.68rem/1.5 var(--font-mono);
         }
 
         .diag-nav {
-            margin-top: auto;
+            margin-top: 0;
             padding-top: 18px;
             display: flex;
             gap: 8px;
@@ -1615,7 +1603,6 @@
             .diag-header .left h3 {
                 font-size: 1.05rem;
             }
-            .check-list { grid-template-columns: 1fr; }
             .scope-bar .file { display: none; }
         }
 
@@ -3132,7 +3119,7 @@
             <div class="section-header">
                 <div class="section-badge"><i class="fas fa-microchip"></i> System Profile</div>
                 <h2 class="section-title">About <span>Me</span></h2>
-                <p class="section-sub">Hands-on engineer dedicated to hardware registers, deterministic kernels, and robust firmware design.</p>
+                <p class="section-sub">A little about my projects, hands-on experience, and engineering mindset.</p>
             </div>
 
             <div class="about-grid">
@@ -3148,7 +3135,7 @@
 
                     <div class="about-text">
                         <p>
-                            I'm an Electronics and Communication Engineering student with industry experience in real-time firmware development using STM32 and FreeRTOS. My work covers bootloader development, communication protocols, firmware debugging and hardware validation. I approach problems through datasheet analysis, runtime profiling and systematic root-cause analysis. I'm currently learning embedded Linux and system-level programming.
+                            I'm an Electronics and Communication Engineering student with industry experience in real-time firmware development using STM32 and FreeRTOS. My work covers bootloader development, communication protocols, firmware debugging and hardware validation. I approach problems through datasheet analysis, runtime profiling and systematic root-cause analysis. <strong>Technology fascinates me, especially when I start to understand what makes it work.</strong> Right now, I’m learning embedded Linux and system-level programming.
                         </p>
                     </div>
 
@@ -3190,7 +3177,8 @@
                         <div class="spec-item">
                             <div class="label"><i class="fas fa-chart-line"></i> Academic Metrics</div>
                             <div class="value">
-                                <strong>CGPA:</strong> 7.6 / 10<br>
+                                <strong>CGPA:</strong> 7.64 / 10<br>
+                                <strong>Semester:</strong> 6th Semester<br>
                                 <strong>12th Grade:</strong> 84.16% (State Board)<br>
                                 <strong>10th Grade:</strong> 75.8% (State Board)
                             </div>
@@ -3211,16 +3199,16 @@
         <!-- ─── DIAGNOSTICS CAROUSEL ─── -->
         <section id="debugging">
             <div class="section-header">
-                <div class="section-badge"><i class="fas fa-wave-square"></i> Signal Protocol Lab</div>
+                <div class="section-badge"><i class="fas fa-wave-square"></i> My Debugging Work</div>
                 <h2 class="section-title">Debugging &amp; <span>Analysis</span></h2>
-                <p class="section-sub">Protocol packet captures, hardware frame analysis, and runtime verification diagnostics.</p>
+                <p class="section-sub">I wanted to see how data moves between devices, so I captured the signals and decoded them.</p>
             </div>
 
             <div class="diag-container">
                 <div class="diag-header">
                     <div class="left">
-                        <div class="badge">Hardware Protocol Inspector</div>
-                        <h3>Oscilloscope &amp; Frame Verification</h3>
+                        <div class="badge">From My Work</div>
+                        <h3>Signal Captures &amp; Debug Sessions</h3>
                     </div>
                     <div class="diag-tabs" id="diagTabs"></div>
                 </div>
@@ -3236,7 +3224,6 @@
         <!-- ─── SKILLS ─── -->
         <section id="skills">
             <div class="section-header">
-                <div class="section-badge"><i class="fas fa-microchip"></i> Silicon &amp; Tools</div>
                 <h2 class="section-title">Skills &amp; <span>Technologies</span></h2>
                 <p class="section-sub">Where I've used these skills in industry, and the technical knowledge behind them.</p>
             </div>
@@ -3259,6 +3246,36 @@
             <div class="skills-panel" id="skillsPanelKnow" role="tabpanel">
                 <div class="tool-grid" id="toolGrid"></div>
                 <div class="skills-grid" id="skillsGrid"></div>
+                <section class="technical-practice" id="technical-practice" aria-labelledby="practiceTitle">
+                    <div class="practice-heading">
+                        <span class="section-badge"><i class="fas fa-terminal" aria-hidden="true"></i> Hands-on Learning</span>
+                        <h3 id="practiceTitle">Technical <span>Practice</span></h3>
+                        <p>What I tried, what I observed, and what I learned.</p>
+                    </div>
+                    <article class="practice-note" aria-labelledby="sshPracticeTitle">
+                        <div class="practice-note-head">
+                            <div class="practice-tags"><span>Ubuntu</span><span>SSH</span><span>Termux</span></div>
+                            <h4 id="sshPracticeTitle">SSH Remote Access with Termux</h4>
+                        </div>
+                        <div class="practice-layout">
+                            <div class="practice-gallery">
+                                <button type="button" class="practice-shot" data-practice-image="Imgs/practice/ubuntu-to-termux.png" data-caption="Ubuntu to Android: an SSH session into Termux on port 8022, creating and reading ssh_test.txt in the phone's shared Downloads folder.">
+                                    <img src="Imgs/practice/ubuntu-to-termux.png" alt="Ubuntu terminal connected to Termux, writing Hello from Ubuntu to ssh_test.txt and reading the file back" loading="lazy">
+                                    <span>Ubuntu <span aria-hidden="true">&rarr;</span> Android / Termux <i class="fas fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                                <button type="button" class="practice-shot" data-practice-image="Imgs/practice/termux-to-ubuntu.png" data-caption="Android to Ubuntu: a Termux SSH session listing directories and compiling and running a C program with GCC on the Ubuntu host.">
+                                    <img src="Imgs/practice/termux-to-ubuntu.png" alt="Termux on Android connected to Ubuntu over SSH, listing directories and using gcc file2.c followed by ./a.out" loading="lazy">
+                                    <span>Termux <span aria-hidden="true">&rarr;</span> Ubuntu <i class="fas fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                                <p class="practice-image-hint">Select either screenshot to inspect it at full size.</p>
+                            </div>
+                            <div class="practice-summary">
+                                <p class="practice-brief">I was curious about how SSH works, so I used Termux to connect my laptop and phone, trying each as both the server and the client. I accessed files and ran commands remotely to understand how it works.</p>
+
+                            </div>
+                        </div>
+                    </article>
+                </section>
                 <!-- Currently Exploring — hidden for now. Uncomment to show again.
                 <div class="exploring-box">
                     <div class="exploring-title"><i class="fas fa-seedling"></i> Currently Exploring</div>
@@ -3366,6 +3383,11 @@
     <!-- ═══════════════════════════════════════════════════
     JAVASCRIPT — All Data & Logic
     ═══════════════════════════════════════════════════ -->
+    <dialog class="practice-viewer" id="practiceViewer" aria-label="Technical practice screenshot">
+        <button type="button" aria-label="Close screenshot">Close <span aria-hidden="true">&times;</span></button>
+        <figure><img src="Imgs/practice/ubuntu-to-termux.png" alt=""><figcaption></figcaption></figure>
+    </dialog>
+    <script src="practice.js"></script>
     <script src="background.js"></script>
     <script>
         // ──────────────────────────────────────────────
@@ -3464,45 +3486,45 @@
             tab: 'ETHERNET',
             meta: 'Ethernet Packets',
             file: 'eth_capture.pcap',
-            title: 'Ethernet Packet Capture',
-            lead: 'Captured traffic from the W5500 Ethernet controller and checked each layer, from ARP and ICMP up to TCP/HTTP.',
-            checks: ['TX/RX packets', 'ARP resolution', 'ICMP echo (ping)', 'IPv4 / TCP', 'HTTP/1.1 payload', 'Checksum validation'],
+            title: 'Capturing W5500 Ethernet Traffic',
+            lead: 'I captured traffic from the W5500 to see the packets sent and received during my Ethernet tests.',
+            tools: ['W5500', 'STM32', 'Ethernet'],
             img: 'https://github.com/user-attachments/assets/71f5ce95-e4b9-401e-b2a4-340197902caf'
         }, {
             id: 'can',
             tab: 'CAN',
             meta: 'CAN Frames',
             file: 'can_bus.sr',
-            title: 'CAN Frame Analysis',
-            lead: 'Decoded CAN frames between STM32 nodes (MCP2551) to confirm IDs, DLC and payload on the bus.',
-            checks: ['TX/RX frames', 'Standard & extended ID', 'DLC & data payload', 'Arbitration', 'Bit timing', 'Mailbox handling'],
+            title: 'Reading CAN Frames Between STM32 Boards',
+            lead: 'I captured CAN traffic between STM32 boards and compared the frame IDs, data length and payload with what I sent.',
+            tools: ['STM32', 'MCP2551', 'CAN'],
             img: 'https://github.com/user-attachments/assets/a3aaac9b-3558-45c7-9137-c73fb86afffe'
         }, {
             id: 'uart',
             tab: 'UART',
             meta: 'UART Frame',
             file: 'uart_115200.sr',
-            title: 'UART Frame Timing',
-            lead: 'Logic-analyzer capture used to verify baud rate, frame structure and bit timing.',
-            checks: ['TX/RX lines', 'Baud rate validation', 'Start / stop bits', '115200 8N1 timing', 'Framing error guard'],
+            title: 'Checking UART Signals',
+            lead: 'I used a logic analyzer to capture UART data and check the decoded bytes and bit timing.',
+            tools: ['UART', 'Logic Analyzer', 'PulseView'],
             img: 'https://github.com/user-attachments/assets/bc840bb7-c1a1-46b4-8bcb-0370da4b4d49'
         }, {
             id: 'spi',
             tab: 'SPI',
             meta: 'SPI Protocol',
             file: 'spi_decode.sr',
-            title: 'SPI Bus Decode',
-            lead: 'Decoded full-duplex SPI transfers to check clock, chip-select and data alignment.',
-            checks: ['MOSI / MISO', 'SCK clock', 'Chip select (CS/NSS)', 'Full-duplex transfer', 'Synchronous timing'],
+            title: 'Checking an SPI Transfer',
+            lead: 'I captured the SPI clock, chip-select and data lines to see what was being sent and received.',
+            tools: ['SPI', 'Logic Analyzer', 'PulseView'],
             img: 'https://github.com/user-attachments/assets/0d1a1da8-76dc-4b1c-a4b0-f36af1a508a3'
         }, {
             id: 'rtos',
             tab: 'FREERTOS',
             meta: 'FreeRTOS · Native API',
             file: 'STM32CubeIDE — debug',
-            title: 'FreeRTOS Runtime Debugging',
-            lead: 'Live debugging in STM32CubeIDE, inspecting task and semaphore/mutex internals alongside SWV ITM console output.',
-            checks: ['Tasks & scheduler', 'Semaphores & mutexes', 'Queues', 'ISR-safe APIs', 'NVIC priority rules', 'SWV ITM trace'],
+            title: 'Debugging FreeRTOS on STM32',
+            lead: 'I used STM32CubeIDE to check task states, registers, memory, and stack and heap usage, alongside SWV ITM output.',
+            tools: ['STM32CubeIDE', 'ST-LINK', 'FreeRTOS', 'SWV'],
             img: 'https://github.com/user-attachments/assets/a7c40b6b-5a6c-418f-a519-3bd8e4bfd165'
         }];
 
@@ -3850,8 +3872,8 @@
                         </div>
                         <h4>${item.title}</h4>
                         <p class="lead">${item.lead}</p>
-                        <ul class="check-list">
-                            ${item.checks.map(c => `<li><i class="fas fa-circle-check"></i><span>${c}</span></li>`).join('')}
+                        <ul class="diag-tools" aria-label="Hardware and tools used">
+                            ${item.tools.map(tool => `<li>${tool}</li>`).join('')}
                         </ul>
                         <div class="diag-nav">
                             <button type="button" data-step="-1" aria-label="Previous capture"><i class="fas fa-chevron-left"></i></button>
