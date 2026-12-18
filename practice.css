@@ -3,11 +3,17 @@
 .practice-heading h3 { font-size: clamp(1.4rem, 2.5vw, 1.7rem); letter-spacing: -0.7px; color: var(--color-text); margin-bottom: 10px; }
 .practice-heading h3 span { color: var(--color-accent-2); }
 .practice-heading > p, .practice-note-head > p { color: var(--color-text-2); line-height: 1.75; max-width: 760px; }
+<<<<<<< HEAD
 .practice-note { max-width: 620px; border: 1px solid var(--color-border-strong); border-radius: 16px; background: var(--color-surface); overflow: hidden; }
+=======
+.practice-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.practice-note { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0; border: 1px solid var(--color-border-strong); border-radius: 16px; background: var(--color-surface); overflow: hidden; }
+>>>>>>> 4f873fa (update)
 .practice-note-head { padding: 18px 20px 16px; border-bottom: 1px solid var(--color-border); }
 .practice-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .practice-tags span { font: 500 0.68rem var(--font-mono); color: var(--color-accent-2); border: 1px solid var(--color-border-strong); background: var(--color-accent-dim); padding: 5px 10px; border-radius: 6px; }
 .practice-note-head h4 { font-size: 1.15rem; color: var(--color-text); margin-bottom: 10px; }
+<<<<<<< HEAD
 .practice-layout { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 18px 20px; align-items: start; }
 .practice-gallery { display: grid; grid-template-columns: 1.65fr 1fr; gap: 12px; min-width: 0; }
 .practice-shot { min-width: 0; width: 100%; padding: 0; background: #060B12; border: 1px solid var(--color-border-strong); border-radius: 12px; overflow: hidden; cursor: zoom-in; color: var(--color-text-2); text-align: left; }
@@ -17,6 +23,22 @@
 .practice-shot i { margin-left: 6px; color: var(--color-link); }
 .practice-image-hint { grid-column: 1 / -1; color: var(--color-text-3); font-size: 0.75rem; line-height: 1.6; }
 .practice-summary { min-width: 0; }
+=======
+.practice-layout { display: contents; }
+.practice-gallery { display: grid; grid-template-columns: 1.65fr 1fr; gap: 12px; min-width: 0; margin: 18px 20px 0; }
+.practice-gallery-single { grid-template-columns: 1fr; }
+.practice-gallery-single .practice-shot img {
+    object-fit: cover;
+    object-position: center;
+}
+.practice-shot { min-width: 0; width: 100%; padding: 0; background: #060B12; border: 1px solid var(--color-border-strong); border-radius: 12px; overflow: hidden; cursor: zoom-in; color: var(--color-text-2); text-align: left; }
+.practice-shot:hover, .practice-shot:focus-visible { border-color: var(--color-accent); outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.practice-shot img { width: 100%; height: 150px; object-fit: contain; display: block; }
+.practice-shot > span { display: block; min-height: 42px; padding: 8px 10px; background: var(--color-surface-2); color: var(--color-text-2); font: 500 0.68rem/1.7 var(--font-mono); }
+.practice-shot i { margin-left: 6px; color: var(--color-link); }
+.practice-image-hint { grid-column: 1 / -1; color: var(--color-text-3); font-size: 0.75rem; line-height: 1.6; }
+.practice-summary { min-width: 0; padding: 14px 20px 20px; }
+>>>>>>> 4f873fa (update)
 .practice-summary h5 { font-size: 1rem; margin-bottom: 14px; color: var(--color-text); }
 .practice-summary ul { padding-left: 18px; color: var(--color-text-2); font-size: 0.9rem; line-height: 1.8; }
 .practice-summary li + li { margin-top: 12px; }
@@ -36,6 +58,7 @@
 .practice-viewer figure { margin-top: 14px; }
 .practice-viewer img { width: 100%; max-height: 72vh; object-fit: contain; display: block; background: #060B12; }
 .practice-viewer figcaption { padding: 14px 0 0; font-size: 0.85rem; line-height: 1.7; color: var(--color-text-2); }
+<<<<<<< HEAD
 @media (max-width: 900px) { .practice-layout { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
     .technical-practice { margin-top: 40px; }
@@ -43,6 +66,16 @@
     .practice-gallery { grid-template-columns: 1fr 1fr; }
     .practice-shot img { height: 120px; }
     .practice-shot > span { font-size: 0.6rem; padding: 10px 8px; }
+=======
+@media (max-width: 900px) { .practice-notes { grid-template-columns: 1fr; } .practice-note { grid-row: auto; grid-template-rows: auto auto auto; } }
+@media (max-width: 600px) {
+    .technical-practice { margin-top: 40px; }
+    .practice-note-head { padding: 20px; }
+    .practice-gallery { grid-template-columns: 1fr 1fr; }
+    .practice-gallery-single { grid-template-columns: 1fr; }
+    .practice-shot img { height: 120px; }
+    .practice-shot > span { min-height: 52px; font-size: 0.6rem; padding: 10px 8px; }
+>>>>>>> 4f873fa (update)
 }
 
 .practice-note-head > p { font-size: 0.85rem; line-height: 1.6; }
