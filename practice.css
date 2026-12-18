@@ -33,7 +33,8 @@
 }
 .practice-shot { min-width: 0; width: 100%; padding: 0; background: #060B12; border: 1px solid var(--color-border-strong); border-radius: 12px; overflow: hidden; cursor: zoom-in; color: var(--color-text-2); text-align: left; }
 .practice-shot:hover, .practice-shot:focus-visible { border-color: var(--color-accent); outline: 2px solid var(--color-accent); outline-offset: 3px; }
-.practice-shot img { width: 100%; height: 150px; object-fit: contain; display: block; }
+.practice-shot img { width: 100%; height: 150px; object-fit: cover; object-position: center; display: block; }
+.practice-shot img[src$="termux-to-ubuntu.png"] { object-position: center 80%; }
 .practice-shot > span { display: block; min-height: 42px; padding: 8px 10px; background: var(--color-surface-2); color: var(--color-text-2); font: 500 0.68rem/1.7 var(--font-mono); }
 .practice-shot i { margin-left: 6px; color: var(--color-link); }
 .practice-image-hint { grid-column: 1 / -1; color: var(--color-text-3); font-size: 0.75rem; line-height: 1.6; }

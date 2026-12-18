@@ -1358,7 +1358,7 @@
             box-shadow: var(--shadow-float);
             /* Medium width, centered (wide enough for capture + info side by side) */
             width: 100%;
-            max-width: 1080px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
@@ -1433,7 +1433,7 @@
         .carousel-slide {
             min-width: 100%;
             display: grid;
-            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
             gap: 24px;
             align-items: center;
         }
@@ -1470,16 +1470,12 @@
 
         .scope-img {
             position: relative;
-            height: clamp(180px, 20vw, 260px);
             background: #0B1220;
         }
 
         .scope-img img {
-            position: absolute;
-            inset: 0;
             width: 100%;
-            height: 100%;
-            object-fit: contain;
+            height: auto;
             display: block;
         }
 
@@ -2361,6 +2357,14 @@
             transition: transform 0.5s var(--ease-spring);
         }
 
+        .project-card .project-video { background: #060B12; cursor: default; }
+        .project-card .project-video video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
         .project-card:hover .media img {
             transform: scale(1.05);
         }
@@ -3117,7 +3121,6 @@
         <!-- ─── ABOUT ─── -->
         <section id="about">
             <div class="section-header">
-                <div class="section-badge"><i class="fas fa-microchip"></i> System Profile</div>
                 <h2 class="section-title">About <span>Me</span></h2>
                 <p class="section-sub">A little about my projects, hands-on experience, and engineering mindset.</p>
             </div>
@@ -3199,7 +3202,6 @@
         <!-- ─── DIAGNOSTICS CAROUSEL ─── -->
         <section id="debugging">
             <div class="section-header">
-                <div class="section-badge"><i class="fas fa-wave-square"></i> My Debugging Work</div>
                 <h2 class="section-title">Debugging &amp; <span>Analysis</span></h2>
                 <p class="section-sub">I wanted to see how data moves between devices, so I captured the signals and decoded them.</p>
             </div>
@@ -3248,7 +3250,6 @@
                 <div class="skills-grid" id="skillsGrid"></div>
                 <section class="technical-practice" id="technical-practice" aria-labelledby="practiceTitle">
                     <div class="practice-heading">
-                        <span class="section-badge"><i class="fas fa-terminal" aria-hidden="true"></i> Hands-on Learning</span>
                         <h3 id="practiceTitle">Technical <span>Practice</span></h3>
                         <p>What I tried, what I observed, and what I learned.</p>
                     </div>
@@ -3314,7 +3315,6 @@
         <!-- ─── PROJECTS ─── -->
         <section id="projects">
             <div class="section-header">
-                <div class="section-badge"><i class="fas fa-folder-open"></i> Firmware &amp; Hardware Builds</div>
                 <h2 class="section-title">Featured <span>Projects</span></h2>
                 <p class="section-sub">(Click any project to view the source code and project details on GitHub.)</p>
             </div>
@@ -3326,7 +3326,6 @@
         <!-- ─── CERTIFICATIONS ─── -->
         <section id="certifications">
             <div class="section-header">
-                <div class="section-badge"><i class="fas fa-certificate"></i> Verified Accreditations</div>
                 <h2 class="section-title">My <span>Certifications</span></h2>
                 <p class="section-sub">(Certifications are used to reinforce my learning, not define my skills.)</p>
             </div>
@@ -3345,7 +3344,6 @@
         <!-- ─── RESOURCES ─── -->
         <section id="resources">
             <div class="section-header">
-                <div class="section-badge"><i class="fas fa-book-bookmark"></i> Technical Archive</div>
                 <h2 class="section-title">My <span>Resources</span></h2>
                 <p class="section-sub">Official silicon reference manuals, hardware schematics, and architecture programming guides.</p>
             </div>
@@ -3356,7 +3354,6 @@
         <!-- ─── CONTACT ─── -->
         <section id="contact">
             <div class="section-header">
-                <div class="section-badge"><i class="fas fa-satellite"></i> Communication Bus</div>
                 <h2 class="section-title">Let's <span>Connect</span></h2>
                 <p class="section-sub">Open to Embedded Firmware roles in automotive, industrial IoT and real-time systems.</p>
             </div>
@@ -3752,6 +3749,7 @@
                 domain: 'Timer Modulation',
                 icon: 'fa-lightbulb',
                 title: 'LED Breathing (PWM)',
+                video: 'Imgs/Untitled%20129_1080p%20(online-video-cutter.com).mp4',
                 caption: 'Smooth LED fade via duty-cycle sweep on Timer PWM',
                 tech: ['PWM', 'Timers', 'GPIO'],
                 url: 'https://github.com/aj-0/STM32_Interfacing/tree/main/LEDBreathing%20using%20PWM'
@@ -4110,7 +4108,14 @@
                                 <div class="meta">
                                     <span class="project-domain-tag" title="${p.domain || badge}"><i class="fas fa-layer-group"></i> <span class="txt">${p.domain || badge}</span></span>
                                 </div>
-                                ${p.img
+                                ${p.video
+                                    ? `<div class="media project-video">
+                                           <video autoplay playsinline muted loop aria-label="${p.title} demonstration">
+                                               <source src="${p.video}" type="video/mp4">
+                                               Your browser does not support video playback. <a href="${p.video}">Open video</a>.
+                                           </video>
+                                       </div>`
+                                    : p.img
                                     ? `<div class="media" onclick="window.open('${p.url}','_blank','noopener')">
                                            <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.style.display='none'">
                                            ${p.badge ? `<span class="highlight-badge"><i class="fas fa-trophy"></i> ${p.badge}</span>` : ''}
