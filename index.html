@@ -2007,8 +2007,29 @@
             color: var(--color-text-2);
         }
 
+        .exp-certificate {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border: 1px solid var(--color-border-strong);
+            border-radius: 20px;
+            background: var(--color-accent-dim);
+            color: var(--color-link);
+            font: 600 0.7rem var(--font-mono);
+            text-decoration: none;
+        }
+
+        .exp-certificate:hover,
+        .exp-certificate:focus-visible {
+            color: var(--color-accent-3);
+            border-color: var(--color-accent-3);
+            text-decoration: underline;
+        }
+
         /* Gold highlight (stronger version of the theme-toggle glow) */
-        .exp-meta span.paid {
+        .exp-meta span.paid,
+        .exp-certificate {
             border: 1.5px solid var(--color-accent-3);
             background: rgba(245, 166, 35, 0.14);
             color: var(--color-accent-3);
@@ -2029,7 +2050,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .exp-meta span.paid { animation: none; }
+            .exp-meta span.paid, .exp-certificate { animation: none; }
         }
 
         /* Company + about — one compact blue box */
@@ -3564,6 +3585,7 @@
             dates: 'Sep 2026 &ndash; Nov 2026',
             duration: '2 Months',
             type: 'Paid Internship',
+            certificate: 'Ajay_C_Internship_Certificate_2026-12-19.pdf',
             sections: [{
                 title: 'Modbus RTU-to-GSM Gateway',
                 intro: 'STM32G0B0 gateway with the SIMCom A7672S cellular module.',
@@ -3975,6 +3997,7 @@
                             <span><i class="far fa-calendar"></i> ${e.dates}</span>
                             <span>${e.duration}</span>
                             <span class="paid">${e.type}</span>
+                            ${e.certificate ? `<a class="exp-certificate" href="${e.certificate}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> View Internship Certificate</a>` : ''}
                         </div>
                     </div>
                     <div class="exp-company-box">
